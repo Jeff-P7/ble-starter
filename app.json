@@ -2,38 +2,39 @@
   "expo": {
     "name": "ble-starter",
     "slug": "ble-starter",
-    "version": "1.0.0",
-    "orientation": "portrait",
-    "icon": "./assets/images/icon.png",
-    "scheme": "blestarter",
-    "userInterfaceStyle": "automatic",
-    "newArchEnabled": true,
-    "splash": {
-      "image": "./assets/images/splash-icon.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
-    },
+    "scheme": "ble-starter",
+    "plugins": [
+      "expo-build-properties"
+    ],
     "ios": {
-      "supportsTablet": true
+      "bundleIdentifier": "com.example.blestarter",
+      "infoPlist": {
+        "NSBluetoothAlwaysUsageDescription": "This app uses Bluetooth to connect to nearby devices.",
+        "NSBluetoothPeripheralUsageDescription": "This app uses Bluetooth to connect to nearby devices.",
+        "UIBackgroundModes": ["bluetooth-central"]
+      }
     },
     "android": {
-      "adaptiveIcon": {
-        "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
-      },
-      "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "package": "com.example.blestarter",
+      "permissions": [
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.BLUETOOTH",
+        "android.permission.BLUETOOTH_ADMIN",
+        "android.permission.BLUETOOTH_SCAN",
+        "android.permission.BLUETOOTH_CONNECT"
+      ],
+      "blockedPermissions": [],
+        "adaptiveIcon": {
+          "foregroundImage": "./assets/images/adaptive-icon.png",
+          "backgroundColor": "#FFFFFF"
+        }
     },
-    "web": {
-      "bundler": "metro",
-      "output": "static",
-      "favicon": "./assets/images/favicon.png"
-    },
-    "plugins": [
-      "expo-router"
-    ],
-    "experiments": {
-      "typedRoutes": true
+    "extra": {
+      "ble": {
+        "serviceUUID": "0000180F-0000-1000-8000-00805F9B34FB",
+        "rxCharUUID": "00002A19-0000-1000-8000-00805F9B34FB",
+        "txCharUUID": "00002A19-0000-1000-8000-00805F9B34FB"
+      }
     }
   }
 }
